@@ -194,15 +194,23 @@ body.escuro textarea {
 }
 @media (max-width: 600px) {
     body {
-        margin: 0;
         padding: 10px;
     }
-    main{
+
+    .container {
         flex-direction: column;
+        width: auto;
+        margin: 10px 0;
     }
+
     .painel-novo,
     .painel-registros,
     .cardapio {
         flex: none;
+        width: 100%;
+    }
+
+    textarea {
+        width: 100%;
     }
 }
