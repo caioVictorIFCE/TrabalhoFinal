@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="JS/script.js" defer></script>
+    <title>Lanchonete Byte Burger</title>
+</head>
+
+<body>
+    <header class="cabecalho-site">
+        <h1>Byte Burger - Registro de Pedidos</h1>
+    </header>
+    <main class="container">
+        <section class="cardapio">
+            <h2>Cardápio de lanches</h2>
+            <p> Consulte os lanches disponíveis abaixo:
+                <img src="cardapio.webp" class="img">
+            </p>
+        </section>
+        <section class="painel-novo">
+            <h2>Novo Pedido</h2>
+            <br>
+            <form class="formulario-pedido" name="formulario-pedido">
+                <div class="informacoes">
+                    <label class="label1" for="nome">Nome do Cliente:</label>
+                    <input type="text" name="nome" id="nome">
+                    <label class="label1" for="telefone">Telefone:</label>
+                    <input type="tel" name="telefone" id="telefone">
+                    <label class="label1" for="lanche">Lanche</label>
+                    <select id="lanche" name="lanche">
+                        <option value="">Selecione o Lanche</option>
+                        <option value="standard" data-preco="15">Standard Burger - R$ 15,00</option>
+                        <option value="chicken" data-preco="18">Chicken Burger - R$ 18,00</option>
+                        <option value="steak" data-preco="20">Steak Burger - R$ 20,00</option>
+                        <option value="cheese" data-preco="22">Mega Cheese Burger - R$ 22,00</option>
+                        <option value="prince" data-preco="25">Prince Burger - R$ 25,00</option>
+                        <option value="king" data-preco="30">King Burger - R$ 30,00</option>
+                    </select>
+                </div>
+                <fieldset class="informopt">
+                    <legend>Tamanho:</legend>
+                    <div class="informopt">
+                        <input type="radio" name="tamanho" id="p" value="P" data-preco="0">
+                        <label for="p">P - (+ R$ 0,00)</label>
+                        <input type="radio" name="tamanho" id="m" value="M" data-preco="3">
+                        <label for="m">M - (+ R$ 3,00)</label>
+                        <input type="radio" name="tamanho" id="g" value="G" data-preco="6">
+                        <label for="g">G - (+ R$ 6,00)</label>
+                    </div>
+                </fieldset>
+                <br>
+                <div class="informacoes">
+                    <label class="label1" for="quantidade">Quantidade:</label>
+                    <input type="number" name="quantidade" id="quantidade" min="1" max="10" value="1">
+                </div>
+                <fieldset class="informopt" id="adicionais">
+                    <legend>Adicionais:</legend>
+                    <div>
+                        <div class="opcao">
+                            <input type="checkbox" id="bacon" name="adicional" value="bacon" data-preco="2">
+                            <label for="bacon">Bacon - (+ R$ 2,00)</label>
+                        </div>
+                        <div class="opcao">
+                            <input type="checkbox" id="maionese-temperada" name="adicional" value="maionese-temperada"
+                                data-preco="1">
+                            <label for="maionese-temperada">Maionese Temperada - (+ R$ 1,00)</label>
+                        </div>
+                        <div class="opcao">
+                            <input type="checkbox" id="barbecue" name="adicional" value="barbecue" data-preco="2">
+                            <label for="barbecue">Molho Barbecue - (+ R$ 2,00)</label>
+                        </div>
+                        <div class="opcao">
+                            <input type="checkbox" id="ovo-frito" name="adicional" value="ovo-frito" data-preco="1">
+                            <label for="ovo-frito">Ovo Frito - (+ R$ 1,00)</label>
+                        </div>
+                        <div class="opcao">
+                            <input type="checkbox" id="aneis-de-cebola" name="adicional" value="aneis-de-cebola"
+                                data-preco="1">
+                            <label for="aneis-de-cebola">Anéis de Cebola - (+ R$ 1,00)</label>
+                        </div>
+                        <div class="opcao">
+                            <input type="checkbox" id="queijo-cheddar" name="adicional" value="queijo-cheddar"
+                                data-preco="3">
+                            <label for="queijo-cheddar">Queijo Cheddar - (+ R$ 3,00)</label>
+                        </div>
+                    </div>
+                </fieldset>
+                <br>
+                <div class="informacoes">
+                    <label class="label1" for="pimenta">Níveis de Pimenta:</label>
+                    <input type="range" name="pimenta" id="pimenta" min="0" max="5" value="1">
+                    <span id="valor-pimenta">1</span>
+                </div>
+                <fieldset class="informopt">
+                    <legend>Entrega:</legend>
+                    <input type="radio" id="retirada" name="entrega" value="retirada">
+                    <label for="retirada">Retirada no Balcão</label>
+                    <input type="radio" id="delivery" name="entrega" value="delivery">
+                    <label for="delivery">Delivery</label>
+                </fieldset>
+                <div class="informacoes"></div>
+                <br>
+                <label class="label1" for="horario">Horário:</label>
+                <input type="time" name="horario" id="horario">
+                <br>
+                <br>
+                <label class="label1" for="observacoes">Observações:</label>
+                <br>
+                <textarea name="observacoes" id="observacoes" rows="5"></textarea>
+                </div>
+                <div id="mensagens" aria-live="polite"></div>
+                <br>
+                <div class="buttons">
+                    <button type="submit" id="btn-adicionar">Adicionar Pedido</button>
+                    <button type="reset" id="btn-limpar">Limpar</button>
+                    <button type="button" id="botao-tema">Tema escuro</button>
+                </div>
+            </form>
+        </section>
+        <section class="painel-registros">
+            <div class="topo">
+                <h2>Pedidos Feitos</h2>
+                <p id="contador">0 pedido(s) feito(s).</p>
+            </div>
+            <div id="lista-pedidos" class="lista">
+                <p class="paragrafo1">Os pedidos realizados aparecerão no painel.</p>
+            </div>
+            <p id="total-geral" class="total">Valor Total dos Pedidos: R$ 0,00</p>
+        </section>
+     
+    </main>
+    <footer>Lanchonete Byte Burger &copy;</footer>
+</body>
+
+</html>
