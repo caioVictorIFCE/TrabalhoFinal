@@ -214,3 +214,12 @@ body.escuro textarea {
         width: 100%;
     }
 }
+
+.card-pedido[hidden] {
+    display: none;
+}
+
+#filtro-por-tamanho {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
