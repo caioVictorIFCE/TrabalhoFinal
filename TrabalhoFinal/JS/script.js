@@ -135,6 +135,9 @@ formPedido.addEventListener('submit', function (event) {
     const titulo = document.createElement('h3');
     titulo.textContent = nomeCliente.value.trim() + ' - ' + opcaoEscolhida.textContent.split(' - ')[0] + ' (' + tamanho.value + ')';
     cartao.appendChild(titulo);
+    const telefone = document.createElement('p');
+    telefone.textContent = 'Telefone:'+ telCliente.value;
+    cartao.appendChild(telefone);
     const statusPedido = document.createElement('p');
     statusPedido.textContent = 'Pedido Pronto.';
     statusPedido.classList.add('status-pedido');
