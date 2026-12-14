@@ -67,7 +67,7 @@ formPedido.addEventListener('submit', function (event) {
 
     errorSpace.forEach(function (espaco) {
         espaco.classList.remove('erro');
-    })
+    });
     const tamanho = obterRadioMarcado('tamanho');
     const entrega = obterRadioMarcado('entrega');
     const adicionais = obterAdicionais();
