@@ -187,11 +187,7 @@ formPedido.addEventListener('submit', function (event) {
 
         if (pronto) {
             statusPedido.textContent = 'Pronto.';
-            buttonOK.textContent = 'Retornar para o preparo.';
-        }
-        else {
-            statusPedido.textContent = 'Em preparo.';
-            buttonOK.textContent = 'Assinalar como Pronto.';
+            buttonOK.disabled = true;
         }
     });
     const botaoRemover = document.createElement('button');
