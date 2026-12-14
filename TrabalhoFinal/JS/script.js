@@ -11,6 +11,7 @@ const mensErro = document.getElementById('mensagens');
 const listaPedidos = document.getElementById('lista-pedidos');
 const contador = document.getElementById('contador');
 const totalGeral = document.getElementById('total-geral');
+const filtroTamanho = document.getElementById('filtro-por-tamanho');
 
 function obterRadioMarcado(nomeDoGrupo) {
     const opcoes = document.querySelectorAll('input[name="' + nomeDoGrupo + '"]');
@@ -130,6 +131,7 @@ formPedido.addEventListener('submit', function (event) {
     const cartao = document.createElement('article');
     cartao.classList.add('card-pedido');
     cartao.dataset.subtotal = subtotal;
+    cartao.dataset.tamanho = tamanho.value;
     const titulo = document.createElement('h3');
     titulo.textContent = nomeCliente.value.trim() + ' - ' + opcaoEscolhida.textContent.split(' - ')[0] + ' (' + tamanho.value + ')';
     cartao.appendChild(titulo);
@@ -209,6 +211,17 @@ formPedido.addEventListener('submit', function (event) {
     valorPimenta.textContent = pimenta.value;
     nomeCliente.focus();
 });
+
+function filtro() {
+    const selected = filtroTamanho.value;
+    const cards = document.querySelectorAll('.card-pedido');
+    cards.forEach(function(cartao) {
+        const equal = selected === 'all' || cartao.dataset.tamanho === selected; 
+        cartao.hidden = !equal;
+    });   
+}
+
+filtroTamanho.addEventListener('change', filtro);
 
 atualizarResumo();
 const botaoTema = document.getElementById('botao-tema');
